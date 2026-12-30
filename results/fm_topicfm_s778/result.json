@@ -1,0 +1,31 @@
+{
+  "model": "fm_topicfm_s778",
+  "group": "FEAT",
+  "stage": "S-train",
+  "metric": "cells_within_3px",
+  "value": 0.9923387169837952,
+  "baseline": 0.04376717284321785,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.2438
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-30 10:34:17",
+  "extra": {
+    "params": 1019633,
+    "data": "KITTI Object images, synthetic homographies",
+    "light_reimplementation": true,
+    "seed": 778,
+    "bs": 8,
+    "simple_reference": 0.04376717284321785,
+    "train_min": 6.8,
+    "peak_vram_gb": 1.25,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 1.770496197740237,
+  "last10_loss": 0.5546745919187863,
+  "steps": 6000,
+  "gpu_h": 0.114,
+  "end": "2026-12-30 10:41:07"
+}

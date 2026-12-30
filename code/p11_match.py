@@ -68,7 +68,17 @@ class BinC(nn.Conv2d):                          # binarised weights and activati
         x = x.clamp(-1, 1) + (torch.sign(x + 1e-9) - x.clamp(-1, 1)).detach(); w = s.weight; a = w.abs().mean((1, 2, 3), keepdim=True); w = w.clamp(-1, 1) + (torch.sign(w + 1e-9) * a - w.clamp(-1, 1)).detach(); return F.conv2d(x, w, None, s.stride, s.padding)
 
 
+class BinBlock(nn.Module):                      # binary convolution + BatchNorm with a real-valued shortcut (v2)
+    def __init__(s, c, k=3):
+        super().__init__(); s.f = nn.Sequential(BinC(c, c, k, 1, k // 2, bias=False), nn.BatchNorm2d(c)); s.p = nn.PReLU(c)
+
+    def forward(s, x):
+        return s.p(x + s.f(x))
+
+
 def cb(i, o, st=1, k=3, C=nn.Conv2d):
+    if C is BinC:                               # mixed precision: layers that change resolution or width stay real-valued
+        return BinBlock(i, k) if i == o and st == 1 else nn.Sequential(nn.Conv2d(i, o, k, st, k // 2, bias=False), nn.BatchNorm2d(o), nn.PReLU(o))
     return nn.Sequential(C(i, o, k, st, k // 2, bias=False), nn.BatchNorm2d(o), nn.ReLU() if C is nn.Conv2d else nn.PReLU(o))
 
 
@@ -156,7 +166,7 @@ class ZippyPoint(Det):                          # binarised convolutions and bin
         super().__init__(D=128, C=BinC)
 
     def describe(s, d, k, x):
-        f = smp(d, k); f = f - f.mean(-1, keepdim=True); t = torch.tanh(f); return t + (torch.sign(f + 1e-9) - t).detach()
+        f = smp(d, k); f = f - f.mean(-1, keepdim=True); t = torch.tanh(f / f.std(-1, keepdim=True).clamp(min=1e-4)); return t + (torch.sign(f + 1e-9) - t).detach()
 
 
 # ---------------------------------------------------------------- sparse matchers on SIFT
