@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "file": "fm_topicfm_model.pth",
+      "run": "fm_topicfm",
+      "sha256": "8a878331b305543acbce65679621028e8db918ffeaa36f775547996f842d434a",
+      "mb": 4.1
+    }
+  ]
+}
