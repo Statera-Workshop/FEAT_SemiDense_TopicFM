@@ -10,7 +10,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| TopicFM | `representation.local_feature_matching` | supervised (synthetic homographies) | from_scratch, S budget | pass | 0.992 | 3 / 3 |
+| TopicFM | `representation.local_feature_matching` | supervised (synthetic homographies) | from_scratch, S budget | pass | 0.992 | 5 / 5 |
 
 ## Method
 
@@ -31,8 +31,10 @@ Value: share of all co-visible 8x8 cells matched within 3 px.
 | 777 | `fm_topicfm` | 0.992 | 0.044 | 0.244 | 1.744 -> 0.564 | pass |
 | 778 | `fm_topicfm_s778` | 0.992 | 0.044 | 0.244 | 1.770 -> 0.555 | pass |
 | 779 | `fm_topicfm_s779` | 0.992 | 0.044 | 0.244 | 1.741 -> 0.563 | pass |
+| 780 | `fm_topicfm_s780` | 0.992 | 0.044 | 0.244 | 1.798 -> 0.569 | pass |
+| 781 | `fm_topicfm_s781` | 0.992 | 0.044 | 0.244 | 1.733 -> 0.568 | pass |
 
-All 3 finished seeds: mean 0.992, range 0.992 - 0.992 (failed runs included).
+All 5 finished seeds: mean 0.992, range 0.992 - 0.992 (failed runs included).
 
 ![training loss](curve.png)
 
